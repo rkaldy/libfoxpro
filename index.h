@@ -1,7 +1,7 @@
 /*
  * libfoxpro – Foxpro table reader library
  * 
- * Copyright (c) 2009, Robert Káldy <robert@antonio.cz>
+ * Copyright (c) 2009, Robert Káldy <robert@param antonio.cz>
  * All rights reserved.
  *
  * This software may be modified and distributed under the terms
@@ -124,104 +124,104 @@ typedef struct {
 } dbf_compound_index_t;
 
 
-/* 
+/** 
  * Create new search context
  *
- * @key_len     Maximum key length
- * @filler      Fill character. Will be used to fill trailing bytes from
- *              the key end to the buffer end
+ * @param key_len	Maximum key length
+ * @param filler	Fill character. Will be used to fill trailing bytes from
+ *              	the key end to the buffer end
  *
- * @return		search context
+ * @return			Search context
  */
 search_context_t* dbf_create_search_context(int key_len, char filler);
 
 
-/* 
+/** 
  * Read compressed node.
  *
- * @sc          Search context
- * @f			Index file
+ * @param sc		Search context
+ * @param f			Index file
  *
- * @return		TRUE on success
+ * @return			TRUE on success
  */
 bool dbf_uncompress_init(search_context_t* sc, FILE* f);
 
 
-/* 
+/** 
  * Move to next key in compressed node and update the search context accordingly.
  *
- * @sc          Search context
+ * @param sc		Search context
  *
- * @return		Next key position in index file or -1 at node end
+ * @return			Next key position in index file or -1 at node end
  */
 int dbf_uncompress_next(search_context_t* sc);
 
 
-/*
+/***
  * Move to next key in compressed node if it's same as the current key.
  * Update the search context accordingly
  *
- * @sc			Search context
+ * @param sc		Search context
  *
- * @return		Next key position in index file or -1 if the next key is different
- * 				or at node end
+ * @return			Next key position in index file or -1 if the next key is different
+ * 					or at node end
  */
 int dbf_uncompress_next_if_same(search_context_t* sc);
 
 
-/* 
+/** 
  * Open index file.
  *
- * @tablename	Table name
- * @dir			Directory with table files. Must end with slash. If NULL, the current working directory is used.
+ * @param tablename	Table name
+ * @param dir		Directory with table files. Must end with slash. If NULL, the current working directory is used.
  *
- * @return		index file handle or -1 on error
+ * @return			Index file handle or -1 on error
  */
 dbf_compound_index_t* dbf_open_index(const char* tablename, const char* dir);
 
 
-/* 
+/** 
  * Free index handle and close index file.
  *
- * @cdx			Index file handle
+ * @param cdx		Index file handle
  */
 void dbf_close_index(dbf_compound_index_t* cdx);
 
 
-/* 
+/** 
  * Get index ID by its name
  *
- * @cdx         Index file name
- * @name        Index name
+ * @param cdx		Index file name
+ * @param name		Index name
  *
- * @return		Index ID or -1 if no such index exists
+ * @return			Index ID or -1 if no such index exists
  */
 int dbf_idx_get_index_id(dbf_compound_index_t* cdx, const char* name);
 
 
-/* 
- * Find the first occurence of @value in index @id. 
+/** 
+ * Find the first occurence of @param value in index @id. 
  * 
- * @cdx			Index file handle
- * @id			Index ID
- * @value		Search value
+ * @param cdx		Index file handle
+ * @param id		Index ID
+ * @param value		Search value
  *
- * @return 		Row number if the value was found
- * 				-2 if the value was not found
- * 				-1 on error
+ * @return	 		Row number if the value was found
+ * 					-2 if the value was not found
+ * 					-1 on error
  */
 int dbf_idx_find(dbf_compound_index_t* cdx, int index_id, const char* value);
 
 
-/* 
- * Find the next occurence of @value previously found by dbf_idx_find().
+/** 
+ * Find the next occurence of @param value previously found by dbf_idx_find().
  * Call this function only after dbf_idx_find()
  *
- * @cdx			Index file handle
+ * @param cdx		Index file handle
  *
- * @return 		Row number if the value was found
- * 				-2 if the value was not found
- * 				-1 on error
+ * @return	 		Row number if the value was found
+ * 					-2 if the value was not found
+ * 					-1 on error
  */
 int dbf_idx_next(dbf_compound_index_t* cdx);
 

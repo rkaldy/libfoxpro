@@ -1,7 +1,7 @@
 /*
  * libfoxpro – Foxpro table reader library
  * 
- * Copyright (c) 2009, Robert Káldy <robert@antonio.cz>
+ * Copyright (c) 2009, Robert Káldy <robert@param antonio.cz>
  * All rights reserved.
  * 
  * This software may be modified and distributed under the terms
@@ -55,61 +55,61 @@ extern int dbf_errno;
 extern char dbf_errdesc[];
 
 
-/* 
- * Convert the @str string to uppercase
+/** 
+ * Convert the @param str string to uppercase
  */
 void strtoupper(char* str);
 
 
-/* 
- * Convert the @str string to lowercase
+/** 
+ * Convert the @param str string to lowercase
  */
 void strtolower(char* str);
 
 
-/* 
+/** 
  * Delete trailing space at the end of string and set '\0' after the string last nonspace character.
  * The string need not to have trailing '\0'.
  *
- * @str			String
- * @len			String length
+ * @param str		String
+ * @param len		String length
  *
- * @return		Trimmed string length
+ * @return			Trimmed string length
  */
 int trim(char* str, int len);
 
 
-/* 
+/** 
  * Set dbf_errno and dbf_errdesc variables
  *
- * @code		Error code
- * @dbf			Table handle (can be NULL)
- * @desc		Error description, can use printf-like format directives (can be NULL)
+ * @param code		Error code
+ * @param dbf		Table handle (can be NULL)
+ * @param desc		Error description, can use printf-like format directives (can be NULL)
  */
 void set_error(int code, dbf_handle_t dbf, const char* fmtdesc, ...);
 
 
-/* 
+/** 
  * fread() wrapper with error handling. If an error occurs, set dbf_error and dbf_errdesc.
  *
- * @buf			Buffer for read bytes
- * @size		Number of maximum bytes read
- * @file		File handle
+ * @param buf		Buffer for read bytes
+ * @param size		Number of maximum bytes read
+ * @param file		File handle
  *
- * @return		TRUE on success, FALSE on error
+ * @return			TRUE on success, FALSE on error
  */
 bool sfread(void* buf, int size, FILE* file);
 
 
-/* 
- * Open table index or memo file for @tablename. The files have format @tablename.[dbf|cdx|fpt]
+/** 
+ * Open table index or memo file for @param tablename. The files have format @tablename.[dbf|cdx|fpt]
  * and the name can be in uppercase or lowercase.
  * 
- * @tablename	Table name
- * @dir			Search directory. If NULL, search in current working directory.
- * @filetype	TABLEFILE, INDEXFILE oder MEMOFILE
+ * @param tablename	Table name
+ * @param dir		Search directory. If NULL, search in current working directory.
+ * @param filetype	TABLEFILE, INDEXFILE oder MEMOFILE
  *
- * @return		File handle or NULL on error
+ * @return			File handle or NULL on error
  */
 FILE* dbf_open_file(const char* tablename, const char* dir, file_type_t filetype);
 
