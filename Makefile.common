@@ -1,0 +1,12 @@
+OBJS = foxpro.o common.o index.o memo.o
+
+all: $(OUTFILE)
+
+$(OUTFILE): $(OBJS)
+	$(CC) $(LFLAGS) -o $(OUTFILE) $(OBJS)
+
+.c.o:
+	$(CC) $(CFLAGS) -c $*.c
+
+clean:
+	rm -f *.so *.a *.o *.lib *.dll
