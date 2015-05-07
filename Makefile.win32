@@ -1,2 +1,5 @@
 CC = i686-w64-mingw32-gcc
+LIBFILE = build.win32/libfoxpro.lib
+OUTFILE = build.win32/libfoxpro.dll
+
 include Makefile.win
