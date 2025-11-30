@@ -1,5 +1,5 @@
 /*
- * libfoxpro – Foxpro table reader library
+ * libfoxpro – Foxpro dBASE 3.x table reader library
  * 
  * Copyright (c) 2009, Robert Káldy <robert@param antonio.cz>
  * All rights reserved.
@@ -55,61 +55,64 @@ extern int dbf_errno;
 extern char dbf_errdesc[];
 
 
-/** 
- * Convert the @param str string to uppercase
+/**
+ * Converts @p str to uppercase (ASCII range only).
+ *
+ * @param str Null-terminated buffer modified in place.
  */
 void strtoupper(char* str);
 
 
-/** 
- * Convert the @param str string to lowercase
+/**
+ * Converts @p str to lowercase (ASCII range only).
+ *
+ * @param str Null-terminated buffer modified in place.
  */
 void strtolower(char* str);
 
 
-/** 
- * Delete trailing space at the end of string and set '\0' after the string last nonspace character.
- * The string need not to have trailing '\0'.
+/**
+ * Trims trailing spaces and appends '\0' after the final non-space character.
+ * The buffer does not need to contain a terminating null byte.
  *
- * @param str		String
- * @param len		String length
+ * @param str Character buffer to modify.
+ * @param len Number of bytes available.
  *
- * @return			Trimmed string length
+ * @return Length of the trimmed string.
  */
 int trim(char* str, int len);
 
 
-/** 
- * Set dbf_errno and dbf_errdesc variables
+/**
+ * Updates dbf_errno and dbf_errdesc with a formatted message.
  *
- * @param code		Error code
- * @param dbf		Table handle (can be NULL)
- * @param desc		Error description, can use printf-like format directives (can be NULL)
+ * @param code Error code.
+ * @param dbf Optional table handle for context.
+ * @param fmtdesc printf-style format string (optional).
  */
 void set_error(int code, dbf_handle_t dbf, const char* fmtdesc, ...);
 
 
-/** 
- * fread() wrapper with error handling. If an error occurs, set dbf_error and dbf_errdesc.
+/**
+ * fread() wrapper with consistent error handling.
  *
- * @param buf		Buffer for read bytes
- * @param size		Number of maximum bytes read
- * @param file		File handle
+ * @param buf Output buffer.
+ * @param size Number of bytes to read.
+ * @param file Input file handle.
  *
- * @return			TRUE on success, FALSE on error
+ * @return 0 on success, -1 on error (dbf_errno/dbf_errdesc updated).
  */
-bool sfread(void* buf, int size, FILE* file);
+int sfread(void* buf, int size, FILE* file);
 
 
-/** 
- * Open table index or memo file for @param tablename. The files have format @tablename.[dbf|cdx|fpt]
- * and the name can be in uppercase or lowercase.
- * 
- * @param tablename	Table name
- * @param dir		Search directory. If NULL, search in current working directory.
- * @param filetype	TABLEFILE, INDEXFILE oder MEMOFILE
+/**
+ * Opens tablename.[dbf|cdx|fpt] from @p dir using case-insensitive lookup.
  *
- * @return			File handle or NULL on error
+ * @param tablename Table name without extension.
+ * @param dir Directory to search (NULL uses current working directory).
+ * @param filetype TABLEFILE, INDEXFILE, or MEMOFILE selector.
+ *
+ * @return File handle or NULL on error.
  */
 FILE* dbf_open_file(const char* tablename, const char* dir, file_type_t filetype);
 

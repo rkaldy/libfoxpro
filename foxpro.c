@@ -1,5 +1,5 @@
 /*
- * libfoxpro – Foxpro table reader library
+ * libfoxpro – Foxpro dBASE 3.x table reader library
  * 
  * Copyright (c) 2009, Robert Káldy <robert@antonio.cz>
  * All rights reserved.

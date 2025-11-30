@@ -84,7 +84,7 @@ typedef struct {
     uint64_t trail_count;
 } long_mask_t;
 
-// Search context (intialized in dbf_idx_find(), used by dbf_idx_next())
+// Search context (initialized in dbf_idx_find(), used by dbf_idx_next())
 typedef struct {
     int key_len;            // Maximum key length
     char filler;            // Fill character for trailing bytes in key value
@@ -124,104 +124,96 @@ typedef struct {
 } dbf_compound_index_t;
 
 
-/** 
- * Create new search context
+/**
+ * Allocates a search context used to decompress CDX nodes.
  *
- * @param key_len	Maximum key length
- * @param filler	Fill character. Will be used to fill trailing bytes from
- *              	the key end to the buffer end
+ * @param key_len Maximum key length in bytes.
+ * @param filler Character used to pad trailing bytes in the key buffer.
  *
- * @return			Search context
+ * @return Search context or NULL on error.
  */
 search_context_t* dbf_create_search_context(int key_len, char filler);
 
 
-/** 
- * Read compressed node.
+/**
+ * Loads a compressed node from @p f into @p sc.
  *
- * @param sc		Search context
- * @param f			Index file
+ * @param sc Search context.
+ * @param f Index file.
  *
- * @return			TRUE on success
+ * @return 0 on success, -1 on failure.
  */
-bool dbf_uncompress_init(search_context_t* sc, FILE* f);
+int dbf_uncompress_init(search_context_t* sc, FILE* f);
 
 
-/** 
- * Move to next key in compressed node and update the search context accordingly.
+/**
+ * Advances to the next key inside the current node.
  *
- * @param sc		Search context
+ * @param sc Search context.
  *
- * @return			Next key position in index file or -1 at node end
+ * @return Absolute index file offset of the next key or -1 at node end.
  */
 int dbf_uncompress_next(search_context_t* sc);
 
 
-/***
- * Move to next key in compressed node if it's same as the current key.
- * Update the search context accordingly
+/**
+ * Moves to the next key only if it matches the current key.
  *
- * @param sc		Search context
+ * @param sc Search context.
  *
- * @return			Next key position in index file or -1 if the next key is different
- * 					or at node end
+ * @return Next key position or -1 if the key differs or the node ended.
  */
 int dbf_uncompress_next_if_same(search_context_t* sc);
 
 
-/** 
- * Open index file.
+/**
+ * Opens the compound index (.cdx) file for @p tablename.
  *
- * @param tablename	Table name
- * @param dir		Directory with table files. Must end with slash. If NULL, the current working directory is used.
+ * @param tablename Table name without extension.
+ * @param dir Directory containing the files; must end with a slash (NULL uses CWD).
  *
- * @return			Index file handle or -1 on error
+ * @return Index handle or NULL on error.
  */
 dbf_compound_index_t* dbf_open_index(const char* tablename, const char* dir);
 
 
-/** 
- * Free index handle and close index file.
+/**
+ * Closes the compound index and frees its metadata.
  *
- * @param cdx		Index file handle
+ * @param cdx Index handle.
  */
 void dbf_close_index(dbf_compound_index_t* cdx);
 
 
-/** 
- * Get index ID by its name
+/**
+ * Returns the ID of an index inside the compound index.
  *
- * @param cdx		Index file name
- * @param name		Index name
+ * @param cdx Index handle.
+ * @param name Index name (case-insensitive).
  *
- * @return			Index ID or -1 if no such index exists
+ * @return Index ID or -1 if not found.
  */
 int dbf_idx_get_index_id(dbf_compound_index_t* cdx, const char* name);
 
 
-/** 
- * Find the first occurence of @param value in index @id. 
- * 
- * @param cdx		Index file handle
- * @param id		Index ID
- * @param value		Search value
+/**
+ * Finds the first row whose key matches @p value.
  *
- * @return	 		Row number if the value was found
- * 					-2 if the value was not found
- * 					-1 on error
+ * @param cdx Index handle.
+ * @param index_id Index identifier returned by dbf_idx_get_index_id().
+ * @param value Search key.
+ *
+ * @return Row number if found, NOT_FOUND (-2) if absent, or -1 on error.
  */
 int dbf_idx_find(dbf_compound_index_t* cdx, int index_id, const char* value);
 
 
-/** 
- * Find the next occurence of @param value previously found by dbf_idx_find().
- * Call this function only after dbf_idx_find()
+/**
+ * Continues a search started with dbf_idx_find().
  *
- * @param cdx		Index file handle
+ * @param cdx Index handle.
  *
- * @return	 		Row number if the value was found
- * 					-2 if the value was not found
- * 					-1 on error
+ * @return Row number if found, NOT_FOUND (-2) if no more matches, or -1 on error.
  */
 int dbf_idx_next(dbf_compound_index_t* cdx);
 

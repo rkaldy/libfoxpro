@@ -1,5 +1,5 @@
 /*
- * libfoxpro – Foxpro table reader library
+ * libfoxpro – Foxpro dBASE 3.x table reader library
  * 
  * Copyright (c) 2009, Robert Káldy <robert@antonio.cz>
  * All rights reserved.
@@ -28,7 +28,7 @@ search_context_t* dbf_create_search_context(int key_len, char filler) {
 }
 
 
-bool dbf_uncompress_init(search_context_t* sc, FILE* f) {
+int dbf_uncompress_init(search_context_t* sc, FILE* f) {
 	compressed_node_t header;
 
 	EW(sfread(&header, sizeof(compressed_node_t), f));
@@ -47,7 +47,7 @@ bool dbf_uncompress_init(search_context_t* sc, FILE* f) {
 	sc->trail_count_shr	   = header.record_number_bits + header.dup_count_bits;
 	sc->key_pos            = SC_BUF_SIZE;
 	sc->idx_pos            = 0;
-	return TRUE;
+	return OK;
 }
 
 

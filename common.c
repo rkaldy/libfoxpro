@@ -1,5 +1,5 @@
 /*
- * libfoxpro – Foxpro table reader library
+ * libfoxpro – Foxpro dBASE 3.x table reader library
  * 
  * Copyright (c) 2009, Robert Káldy <robert@antonio.cz>
  * All rights reserved.
@@ -61,7 +61,7 @@ void set_error(int code, dbf_handle_t dbf, const char* descfmt, ...) {
 }
 
 
-bool sfread(void* buf, int size, FILE* file) {
+int sfread(void* buf, int size, FILE* file) {
 	if (fread(buf, 1, size, file) != size) {
 		if (feof(file)) {
 			set_error(ERR_DBF_READ_EOF, NULL, NULL);
