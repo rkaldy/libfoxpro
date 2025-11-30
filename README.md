@@ -22,8 +22,8 @@ I wrote this library in 2009 when I needed to convert data from an ancient legac
 The build is intentionally minimal—no autotools, just a focused `Makefile`.
 
 ```bash
-make                # builds libfoxpro.so in the repo root
-sudo make install   # installs to /usr/local/lib and /usr/local/include by default
+make
+sudo make install
 ```
 
 Tweak the install prefix through `PREFIX=/opt/libfoxpro make install`. You can also toggle debug vs. optimized builds by switching the `DFLAGS` variable inside `Makefile`.
@@ -39,13 +39,6 @@ make -f Makefile.win64   # 64-bit DLL + import library
 
 The Windows makefiles statically link the runtime by default so the DLLs stay portable. Drop the produced `libfoxpro.dll` next to your executable and add `foxpro.h` to your include path.
 
-### Link the library
-
-```bash
-gcc -I/usr/local/include examples/migrate.c -lfoxpro -o migrate
-```
-
-Because the library is fully self-contained, you can also vendor the sources directly into embedded environments if needed.
 
 ## Usage example
 
